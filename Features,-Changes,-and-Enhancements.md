@@ -1,6 +1,4 @@
-# Features, Changes, and Enhancements
-
-## User Inferface:
+# User Inferface:
 * Cleaned and refactored UI elements (but it still looks mostly like the original RDF extension)
 * Resizable dialogs
 * Uses a template system that is exportable / importable (like OntoRefine) for use between different (but similar data structure) projects
@@ -19,7 +17,7 @@
 * Preview Tab:
   * All changes made in the Transform tab are reserved until the user switches to the Preview tab
   * (FUTURE) Editable sample record / row count for preview
-## Code:
+# Code:
 * JavaScript code has been updated to use "classified" coding
 * Loops use iterators whenever possible
 * RDF Export capabilities have been expanded to all known RDF4J formats
@@ -31,7 +29,7 @@
 * The "Namespaces" and "PredefinedVocabs" support files are processed using general whitespace separation (not strictly tab delimited)
 * The code differentiates between "namespace" (Prefix and IRI) versus "prefix" use
 * General cleanup and verbose commenting throughout the code
-## Preferences:
+# Preferences:
 Three preferences were added to manage server output (see OpenRefine preferences)
 * "RDFTransform.verbose" preference aids with process feedback and debugging
   * A general "verbose" preference is rcognized as a default (HINT: OpenRefine might use it as a base preference)
@@ -54,5 +52,5 @@ Three preferences were added to manage server output (see OpenRefine preferences
 * "RDFTransform.debug" preference aids debugging
   * Controls the output of specifically marked "DEBUG" messages
   * Includes many verbose output messages as well
-## NOTES:
+# NOTES:
 To streamline RDF Transform, the RDF reconcile functionality has been removed from this project.  The reconcile code is intended to be recreated as a separate project.
