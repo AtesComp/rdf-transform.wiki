@@ -1,4 +1,4 @@
 # [Home](https://github.com/AtesComp/rdf-transform/wiki)
-# Features
+# [Features](https://github.com/AtesComp/rdf-transform/wiki/Features)
 # Template
 # Code
