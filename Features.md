@@ -54,5 +54,5 @@ Three preferences were added to manage server output (see OpenRefine preferences
 * "RDFTransform.debug" preference aids debugging
   * Controls the output of specifically marked "DEBUG" messages
   * Includes many verbose output messages as well
-
-NOTE: To streamline RDF Transform, the RDF reconcile functionality has been removed from this project.  The reconcile code is intended to be recreated as a separate project.
+## NOTES:
+To streamline RDF Transform, the RDF reconcile functionality has been removed from this project.  The reconcile code is intended to be recreated as a separate project.
