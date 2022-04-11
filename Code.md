@@ -1,6 +1,15 @@
 # Documentation
 The code has been commented throughout to indicate detailed issues that could, otherwise, cause general logic errors...particularly with the JavaScript code.
 
+# POM
+To include OpenRefine dependency, the OpenRefine project must be downloaded to your dev environment and built.
+
+In the OpenRefine project directory:
+`./refine dist 3.6-SNAPSHOT`
+
+Then, in rdf-transform extension project directory:
+`mvn install:install-file -Dfile=<path/to>/OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository`
+
 # JavaScript Classes
 The JavaScript code uses classes to manage all the pertinent functionality.  However, the code relies on base OpenRefine code for several feature concerning widget popups.  A class extension technique has been used to manage the matching non-class OpenRefine code.
 
