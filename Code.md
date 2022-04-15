@@ -1,17 +1,27 @@
 # Documentation
 The code has been commented throughout to indicate detailed issues that could, otherwise, cause general logic errors...particularly with the JavaScript code.
 
-# POM
-To include OpenRefine dependency, the OpenRefine project must be downloaded to your dev environment and built.
+# OpenRefine Dependency
+The RDF Transform project's POM file depends on OpenRefine.  To include the OpenRefine dependency, OpenRefine's main JAR file (openrefine-main.jar) must be added to the RDF Transform project. To get this JAR file, the OpenRefine project must be downloaded to your development environment and built.
 
 In the OpenRefine project directory:
-`./refine dist 3.6-SNAPSHOT`
+```
+./refine -h  (for help on the following commands)
+./refine clean
+./refine build
+./refine dist 3.6-SNAPSHOT  (or other version)
+```
+The "dist" command constructs all of the distribution JAR files.
 
-Then, in rdf-transform extension project directory:
-`mvn install:install-file -Dfile=<path/to>/OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository`
+In RDF Transform project directory:
+```
+mvn install:install-file -Dfile=<path/to>/OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository
+```
 
 # JavaScript Classes
 The JavaScript code uses classes to manage all the pertinent functionality.  However, the code relies on base OpenRefine code for several feature concerning widget popups.  A class extension technique has been used to manage the matching non-class OpenRefine code.
+
+See the [rdf-data-table-view.js](https://github.com/AtesComp/rdf-transform/blob/main/src/main/resources/module/scripts/rdf-data-table-view.js) file to review the class extension technique.
 
 # Client Server Calls
 In several instances, client JavaScript code was duplicating server Java code.  Since the Java code is inherently more stable than the JavaScript code (JavaScript has, in general, a brittle code base where changes may affect the code drastically due to un-tracked dependencies and the lack of type tracking by the various IDEs--linters help).
@@ -31,10 +41,16 @@ Use the built-in Developer Tools in your perferred browser.
 If you need to test or debug the HTML web pages, you'll need to set up a "server".
 
 Change directories to project's website source:
-`cd rdf-transform/website`
+```
+cd rdf-transform/website
+```
 
 Start the simple python HTTP server:
-`python3 -m http.server`
+```
+python3 -m http.server
+```
 
 Load the "index.html" file in a browser. You may need to adjust your browser security setting to allow LocalHost access to local files.  That issues is beyond this documentation.
-`http://localhost:8000`
+```
+http://localhost:8000
+```
