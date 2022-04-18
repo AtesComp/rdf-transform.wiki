@@ -8,12 +8,33 @@ Resizable dialogs with scrolling panels are a nice feature too!
 This project uses a graphical user interface (GUI) for transforming OpenRefine project data to RDF-based formats. The transform maps the data with a template graph designed using the GUI.
 
 RDF Transform is based on the venerable "RDF Extension" (grefine-rdf-extension). However, it has been thoroughly rewritten to incorporate the newer Java and JavaScript technologies, techniques, and processing enhancements.
+
 # Releases
+<!-- RDF Transform Version Control -->
 The release catalog lists the latest and previous releases.
+
 ## Latest Release
 [v2.0.2-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.2-alpha)
+
 ## Previous Releases
 [v2.0.1-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.1-alpha)<br />
 [v2.0.0-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.0-alpha)
+
+## Release Version Control
+To update version information for a new release, search all the files for the term "RDF Transform Version Control".  This should list all files that require updated version conrol information--a change to the version number or an addition of new version information for a release.
+
+To make a version change, after a version is published for user download, immediately change the version numbering in preperation for the next release. The related project files are:
+
+* pom.xml
+* src/main/resources/module/scripts/rdf-transform.js
+* src/main/java/org/openrefine/rdf/RDFTransform.java
+
+To release the version, change the follwing related project files to document the release:
+
+* README.md
+* website/index.html
+* website/content/home-text.html
+* Home.md (this wiki file)
+
 # Sidebar
 See the sidebar for links to the various topics.
