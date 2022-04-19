@@ -14,9 +14,10 @@ RDF Transform is based on the venerable "RDF Extension" (grefine-rdf-extension).
 The release catalog lists the latest and previous releases.
 
 ## Latest Release
-[v2.0.2-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.2-alpha)
+[v2.0.3-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.3-alpha)
 
 ## Previous Releases
+[v2.0.2-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.2-alpha)
 [v2.0.1-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.1-alpha)<br />
 [v2.0.0-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.0-alpha)
 
@@ -29,7 +30,7 @@ To make a version change, after a version is published for user download, immedi
 * src/main/resources/module/scripts/rdf-transform.js
 * src/main/java/org/openrefine/rdf/RDFTransform.java
 
-To release the version, change the follwing related project files to document the release:
+To release the version, change the following related project files to document the release:
 
 * README.md
 * website/index.html
