@@ -17,7 +17,7 @@ The release catalog lists the latest and previous releases.
 [v2.0.3-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.3-alpha)
 
 ## Previous Releases
-[v2.0.2-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.2-alpha)
+[v2.0.2-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.2-alpha)<br />
 [v2.0.1-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.1-alpha)<br />
 [v2.0.0-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.0-alpha)
 
