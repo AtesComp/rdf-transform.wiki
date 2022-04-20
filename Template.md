@@ -356,7 +356,7 @@ The "valueSource" key container consists of the following:
 The "valueSource" key container elements are:
 * The "source" key identifies some (source type).  The (source type) corresponds to the (source key). The (source type) may be:
   * **row_index** - a row index type, use the row index for the value. The (source key) is unused.
-  * **record_id** - a record index type, use the record index for the value. The (source key) is nunused.
+  * **record_id** - a record index type, use the record index for the value. The (source key) is unused.
   * **column** - a data column type, use a data column name cell for the value. The (source key) is specified as "columnName".
   * **constant** - a constant type, use the user enter constant value for the value. The (source key) is specified as "constant".
   * **expression** - <b>(UNUSED)</b> an expression type, use the value derived from the user enter expression. The (source key) is specified as "expression".
@@ -383,6 +383,6 @@ The "valueType" key container elements are:
   * **language_literal** - a language tagged literal is generated from the source value. The (type key) is specified as "language".
   * **datatype_literal** - a datatyped literal is generated from the source value. The (type key) is specified as "datatype".
 * **[DEPENDENT]** The "(type key)" key identifies the (type structure) used for the type. The (type key) may be:
-  * **language** - the (type structure) is a simple string consisting of an ISO 639-1 two character language code that identified the language of the literal. Examples: "en", "es", "ja", "it", "de", etc.
+  * **language** - the (type structure) is a simple string consisting of an ISO 639-1 two character language code that identifies the language of the literal. Examples: "en", "es", "ja", "it", "de", etc.
   * **datatype** - the (type structure) is a type map structure for resource mapping as previously dicsussed (see "type maps" above).
 
