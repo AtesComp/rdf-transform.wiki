@@ -32,7 +32,7 @@ Therefore, the client favors server calls to fulfill this functionality. In gene
 Here are some tips on testing and debugging...
 
 ## Java
-Tinker with the "RDFTransform.verbose" and "RDFTransform.debug" configurations settings for RDT Transform to get plenty 'o feedback.  Generally, setting the debug configuration to "true" will do the trick.
+Tinker with the "RDFTransform.verbose" and "RDFTransform.debug" configurations settings for RDF Transform to get plenty 'o feedback.  Generally, setting the debug configuration to "true" will do the trick.
 
 ## Javascript
 Use the built-in Developer Tools in your preferred browser.
