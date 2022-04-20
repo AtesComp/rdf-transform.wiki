@@ -6,10 +6,10 @@ The RDF Transform project's POM file depends on OpenRefine.  To include the Open
 
 In the OpenRefine project directory:
 ```
-./refine -h  (for help on the following commands)
+./refine -h  # ...for help on the following commands
 ./refine clean
 ./refine build
-./refine dist 3.6-SNAPSHOT  (or other version)
+./refine dist 3.6-SNAPSHOT  # ...or other version
 ```
 The "dist" command constructs all of the distribution JAR files.
 
@@ -24,7 +24,7 @@ The JavaScript code uses classes to manage all the pertinent functionality.  How
 See the [rdf-data-table-view.js](https://github.com/AtesComp/rdf-transform/blob/main/src/main/resources/module/scripts/rdf-data-table-view.js) file to review the class extension technique.
 
 # Client Server Calls
-In several instances, client JavaScript code was duplicating server Java code.  Since the Java code is inherently more stable than the JavaScript code (JavaScript has, in general, a brittle code base where changes may affect the code drastically due to un-tracked dependencies and the lack of type tracking by the various IDEs--linters help).
+In several instances, client JavaScript code was duplicating server Java code.  Since the Java code is inherently more stable than the JavaScript code (JavaScript has, in general, a brittle code base where changes may affect the code drastically due to untracked dependencies and the lack of type tracking by the various IDEs--linters help).
 
 Therefore, the client favors server calls to fulfill this functionality. In general, this requires synchronous interaction and is managed by "async" and "await" on the client-side code.
 
@@ -35,7 +35,7 @@ Here are some tips on testing and debugging...
 Tinker with the "RDFTransform.verbose" and "RDFTransform.debug" configurations settings for RDT Transform to get plenty 'o feedback.  Generally, setting the debug configuration to "true" will do the trick.
 
 ## Javascript
-Use the built-in Developer Tools in your perferred browser.
+Use the built-in Developer Tools in your preferred browser.
 
 ## HTML Web Pages
 If you need to test or debug the HTML web pages, you'll need to set up a "server".
