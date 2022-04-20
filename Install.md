@@ -70,7 +70,7 @@ A local project repository (see the "project-repository" directory) contains an 
     * Copy and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
 
 ## Long Steps ##
-Sometime you just have to do everything yourself.  If you want or need to compile OpenRefine, then you'll probably want to create the jar file for RDF Transform to match.  From the **Short Steps**, you'll notice these instructions have two inserted steps betwwen 1 and 2.
+Sometime you just have to do everything yourself.  If you want or need to compile OpenRefine, then you'll probably want to create the jar file for RDF Transform to match.  From the **Short Steps**, you'll notice these instructions have two inserted steps between 1 and 2.
 
 1. From some top level development directory, create a local repository for this RDF Transform extension:
     * Clone the extension at the top level development directory where you want the /rdf-transform sub-directory:
