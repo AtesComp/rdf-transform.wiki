@@ -14,9 +14,10 @@ RDF Transform is based on the venerable "RDF Extension" (grefine-rdf-extension).
 The release catalog lists the latest and previous releases.
 
 ## Latest Release
-[v2.0.3-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.3-alpha)
+[v2.0.4-beta](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.4-beta)
 
 ## Previous Releases
+[v2.0.3-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.3-alpha)<br />
 [v2.0.2-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.2-alpha)<br />
 [v2.0.1-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.1-alpha)<br />
 [v2.0.0-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.0-alpha)

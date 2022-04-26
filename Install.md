@@ -6,7 +6,7 @@ You need to have Java and OpenRefine installed on your machine.
 Additionally, if you need to compile, you will need Maven.
 * Java JDK 11 to 16
 * Apache Maven 3.6 or better
-* OpenRefine 3.6-SNAPSHOT Source
+* OpenRefine 3.6-SNAPSHOT Source (optional)
 
 # From Compiled Release #
 The compiled release file is the "Easy Button" to get RDF Transform installed as an extension to OpenRefine.  Follow these instructions to get it running.
@@ -38,7 +38,7 @@ cd rdf-transform
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-2.0.0.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-2.0.4.zip -d ~/.local/share/openrefine/extensions
 ~/path/to/openrefine/refine
 ```
 Long:
@@ -54,7 +54,7 @@ mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -D
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-2.0.0.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-2.0.4.zip -d ~/.local/share/openrefine/extensions
 cd ../OpenRefine
 ./refine
 ```
