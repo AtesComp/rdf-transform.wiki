@@ -1,10 +1,10 @@
 # Prerequisites #
 You need to have Java and OpenRefine installed on your machine.
-* Java 11 to 16
+* Java 11 to 17
 * OpenRefine 3.5.x to 3.6-SNAPSHOT
 
 Additionally, if you need to compile, you will need Maven.
-* Java JDK 11 to 16
+* Java JDK 11 to 17
 * Apache Maven 3.6 or better
 * OpenRefine 3.6-SNAPSHOT Source (optional)
 
