@@ -9,8 +9,9 @@
   * RDF Node Editor: Added Prefix selection to the editor with Prefix and LocalPart management throughout the code
     * Preview Expression Editor:
       * Two new GREL functions:
-      * toIRIString() - transforms and properly validates a string as an IRI component (replaces urlify())
-      * toStrippedLiteral() - end trims a string with all known Unicode whitespace and non-breaking space characters
+        * toIRIString() - transforms and properly validates a string as an IRI component (replaces urlify())
+        * toStrippedLiteral() - minimally clean a literal string by converting each known Unicode whitespace character to a normal space and end trim the result
+      * The preview tab display results from all the rows in the current OpenRefine data display.
   * RDF Property Editor: Initializes with the existing property in the textbox instead of blank text
   * Added universal Expand (>) and Collapse (v) control on all nodes and properties
   * Added universal delete (x) control on all nodes, properties, and types
@@ -20,14 +21,26 @@
 # Code:
 * JavaScript code has been updated to use "classified" coding
 * Loops use iterators whenever possible
-* RDF Export capabilities have been expanded to all known RDF4J formats
+* RDF4J has been completely replace with Jena
+  * The compressed extension is reduced from 71.5 MiB to 25.9 MiB...over 63% reduction!
+* RDF Export capabilities have been expanded to all **stream** compliant Jena formats
+  * Blocks
+    * Turtle (Blocks)
+    * TriG (Blocks)
+  * Line
+    * NTriples (Flat)
+    * NQuads (Flat)
+    * TriX
+    * RDFNull (Test)
+  * Binary
+    * RDFThrift
 * Properly recognize the Row verses Record parameters and processing (row and record visitors)
 * (FUTURE) Process inner record groupings as sub-records
 * Properly parse IRIs for valid structure, prefix and local part, absolute and relative, using the base IRI as needed
 * Properly process an IRI's Condensed IRI Expression (CIRIE, a.k.a., Prefix + LocalPart) for output / export
 * Reserve flushing of scaled statements buffers to speed exports (user definable--see "RDFTransform.exportLimit" below)
 * The "Namespaces" and "PredefinedVocabs" support files are processed using general whitespace separation (not strictly tab delimited)
-* The code differentiates between "namespace" (Prefix and IRI) versus "prefix" use
+* The code differentiates between "namespace" (a prefix and its IRI namespace) versus "prefix" (just the prefix value of the namespace)
 * General cleanup and verbose commenting throughout the code
 # Preferences:
 Three preferences were added to manage server output (see OpenRefine preferences)

@@ -38,7 +38,7 @@ cd rdf-transform
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-2.0.4.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-2.0.5.zip -d ~/.local/share/openrefine/extensions
 ~/path/to/openrefine/refine
 ```
 Long:
@@ -54,7 +54,7 @@ mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -D
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-2.0.4.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-2.0.5.zip -d ~/.local/share/openrefine/extensions
 cd ../OpenRefine
 ./refine
 ```
