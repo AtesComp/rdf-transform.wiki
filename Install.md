@@ -3,6 +3,9 @@ You need to have Java and OpenRefine installed on your machine.
 * Java 11 to 17
 * OpenRefine 3.5.x to 3.6-SNAPSHOT
 
+**NOTE**: The author has tested RDF Transform using OpenJDK 11 and OpenJDK 17.<br />
+**NOTE**: For Java Standard Editions after Java 8, you cannot install the JRE separate from the JDK unless you use a site like [JustJ](https://www.eclipse.org/justj/) and their [JRE Downloads](https://download.eclipse.org/justj/jres/).  RDF Transform has not been tested using JustJ installs and is beyond the scope of this project.
+
 Additionally, if you need to compile, you will need Maven.
 * Java JDK 11 to 17
 * Apache Maven 3.6 or better
@@ -23,12 +26,12 @@ As an alternative (but not recommended), use the OpenRefine application's extens
 <li>Start (or restart) OpenRefine (see the <a href=https://github.com/OpenRefine/OpenRefine/wiki/Installation-Instructions#release-version>OpenRefine User Documentation</a>)</li>
 </ol>
 
-NOTE: It is recommended that you have an active internet connection when using the extension as it can download ontologies from specified namespaces (such as rdf, rdfs, owl and foaf). You can (re)add namespaces and specify whether to download the ontology (or not) from the namespace declaration URL. If you must run OpenRefine from an offline location, you can copy the ontologies to files in your offline space and use the "from file" feature to load the ontologies.
+**NOTE**: It is recommended that you have an active internet connection when using the extension as it can download ontologies from specified namespaces (such as rdf, rdfs, owl and foaf). You can (re)add namespaces and specify whether to download the ontology (or not) from the namespace declaration URL. If you must run OpenRefine from an offline location, you can copy the ontologies to files in your offline space and use the "from file" feature to load the ontologies.
 
 # From Source - Build #
 Source code...for those of you who want more depth...to ply the inner workings of OpenRefine.  You still need to install it to test and debug any modifications, so here are those complete instructions.
 
-NOTE: If you have previously installed the extension, you will need to replace it in the **extensions** directory with the newly built version, e.g., delete rdf-transform directory in the **extensions** directory and unzip the new file.
+**NOTE**: If you have previously installed the extension, you will need to replace it in the **extensions** directory with the newly built version, e.g., delete rdf-transform directory in the **extensions** directory and unzip the new file.
 
 ## TL;DR: ##
 Short:
