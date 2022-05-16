@@ -1,6 +1,6 @@
 # Prerequisites #
 You need to have Java and OpenRefine installed on your machine.
-* Java 11 to 17
+* Java 11 to 17 (see notes below)
 * OpenRefine 3.5.x to 3.6-SNAPSHOT
 
 **NOTE**: The author has tested RDF Transform using OpenJDK 11 and OpenJDK 17.<br />
