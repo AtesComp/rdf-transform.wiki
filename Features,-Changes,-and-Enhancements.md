@@ -43,7 +43,7 @@
 * The code differentiates between "namespace" (a prefix and its IRI namespace) versus "prefix" (just the prefix value of the namespace)
 * General cleanup and verbose commenting throughout the code
 # Preferences:
-Three preferences were added to manage server output (see OpenRefine preferences)
+Four preferences were added to manage server output (see OpenRefine preferences)
 * "RDFTransform.verbose" preference aids with process feedback and debugging
   * A general "verbose" preference is rcognized as a default (HINT: OpenRefine might use it as a base preference)
   * 0 == no verbosity and unknown, uncaught errors (stack traces, of course)
@@ -65,5 +65,7 @@ Three preferences were added to manage server output (see OpenRefine preferences
 * "RDFTransform.debug" preference aids debugging
   * Controls the output of specifically marked "DEBUG" messages
   * Includes many verbose output messages as well
+* "RDFTransform.debugJSON" preference aids debugging JSON formatted elements, like the transform template
+  * Separates the general debug messages from the debug dump of JSON formatted output
 # NOTES:
-To streamline RDF Transform, the RDF reconcile functionality has been removed from this project.  The reconcile code is intended to be recreated as a separate project.
+To streamline RDF Transform, the RDF reconcile functionality has been removed from this project. The reconcile code is intended to be recreated as a separate project. OpenRefine's general reconciliation may be considered an adequate substitute.
