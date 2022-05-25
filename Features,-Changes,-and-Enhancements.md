@@ -23,17 +23,28 @@
 * Loops use iterators whenever possible
 * RDF4J has been completely replace with Jena
   * The compressed extension is reduced from 71.5 MiB to 25.9 MiB...over 63% reduction!
-* RDF Export capabilities have been expanded to all **stream** compliant Jena formats
-  * Blocks
-    * Turtle (Blocks)
-    * TriG (Blocks)
-  * Line
-    * NTriples (Flat)
-    * NQuads (Flat)
-    * TriX
-    * RDFNull (Test)
-  * Binary
-    * RDFThrift
+* RDF Exports
+  * Exports for all **pretty** compliant Jena formats
+    * RDF/XML
+    * Turtle
+    * N3
+    * TriG
+    * JSON-LD
+    * RDF JSON
+  * Exports for all **stream** compliant Jena formats
+    * Blocks
+      * Turtle
+      * N3
+      * TriG
+    * Line
+      * NTriples
+      * NQuads
+      * TriX
+      * RDFNull (Test)
+    * Binary
+      * RDFThrift
+  * Star versions are equivalent to the non-star versions
+  * (FUTURE) Add context extension for Star versions
 * Properly recognize the Row verses Record parameters and processing (row and record visitors)
 * (FUTURE) Process inner record groupings as sub-records
 * Properly parse IRIs for valid structure, prefix and local part, absolute and relative, using the base IRI as needed
