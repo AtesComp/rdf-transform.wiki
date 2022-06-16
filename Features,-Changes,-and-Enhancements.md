@@ -43,7 +43,7 @@
 * The code differentiates between "namespace" (a prefix and its IRI namespace) versus "prefix" (just the prefix value of the namespace)
 * General cleanup and verbose commenting throughout the code
 # Preferences:
-Four preferences were added to manage server output (see OpenRefine preferences)
+Five preferences manage server output (see OpenRefine preferences)
 * "RDFTransform.verbose" preference aids with process feedback and debugging
   * A general "verbose" preference is rcognized as a default (HINT: OpenRefine might use it as a base preference)
   * 0 == no verbosity and unknown, uncaught errors (stack traces, of course)
@@ -62,7 +62,11 @@ Four preferences were added to manage server output (see OpenRefine preferences)
     * Regardless, this keeps memory usage to about 1GiB or less and a user can set the preference to optimize for a given memory footprint and data size
   * Then, the buffered statements optimize the creation and flush processes to speed the disk write
   * (FUTURE) An enhancement may examine the project data size and system memory to determine an optimize buffer size and allocations
-* "RDFTransform.debug" preference aids debugging
+* "RDFTransform.previewStream" preference selects a Stream-based versus a Pretty-based (default) preview
+  * "true"  == a Stream-based preview 
+  * "false" == a Pretty-based preview
+  * A missing preview stream preference defaults to "false"
+* * "RDFTransform.debug" preference aids debugging
   * Controls the output of specifically marked "DEBUG" messages
   * Includes many verbose output messages as well
 * "RDFTransform.debugJSON" preference aids debugging JSON formatted elements, like the transform template
