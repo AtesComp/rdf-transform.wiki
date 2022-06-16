@@ -118,3 +118,30 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
     * Assemble the extension:
       - `mvn assembly:single`
     * Copy and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
+
+# Java JDKs, JREs, and JVMs! Oh, My! #
+
+Java does not supply simple JRE installs for versions after 8 (1.8), so you might want to create your own.
+
+You can create your own JRE from a late model JDK install (9+) by performing the following command:
+```
+jlink --compress=2 --strip-debug --add-modules=java.base,java.compiler,java.datatransfer,java.logging,java.desktop,java.instrument,java.management,java.management.rmi,java.naming,java.net.http,java.prefs,java.rmi,java.scripting,java.se,java.security.jgss,java.security.sasl,java.smartcardio,java.sql,java.sql.rowset,java.transaction.xa,java.xml,java.xml.crypto --output ~/JRE
+```
+Change `~/JRE` to whatever non-existing directory you like.
+
+The `--add-modules` parameters get its modules from:
+```
+java --list-modules
+```
+using whatever Java version you are currently using. The `jlink` command is just using the listed "java" modules and ignoring the "jdk" modules.
+
+You can run OpenRefine using this newly created JRE directory by setting the JAVA_HOME environment variable to it and running the OpenRefine script file. A one-liner for Linux is:
+```
+export JAVA_HOME=~/JRE; ./refine
+```
+while in the OpenRefine directory.
+
+To recreate the JRE, remove the JRE directory, adjust the `jlink` command, and re-execute it. For Linux, to remove the JRE directory, do:
+```
+rm -rf ~/JRE
+```
