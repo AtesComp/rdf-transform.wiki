@@ -17,7 +17,8 @@
   * Added universal delete (x) control on all nodes, properties, and types
 * Preview Tab:
   * All changes made in the Transform tab are reserved until the user switches to the Preview tab
-  * (FUTURE) Editable sample record / row count for preview
+  * Editable sample record / row count for preview
+  * Editable preview checkbox to display output based on Jena Stream or Pretty format
 # Code:
 * JavaScript code has been updated to use "classified" coding
 * Loops use iterators whenever possible
@@ -73,11 +74,12 @@ Five preferences manage server output (see OpenRefine preferences)
     * Regardless, this keeps memory usage to about 1GiB or less and a user can set the preference to optimize for a given memory footprint and data size
   * Then, the buffered statements optimize the creation and flush processes to speed the disk write
   * (FUTURE) An enhancement may examine the project data size and system memory to determine an optimize buffer size and allocations
-* "RDFTransform.previewStream" preference selects a Stream-based versus a Pretty-based (default) preview
-  * "true"  == a Stream-based preview 
-  * "false" == a Pretty-based preview
-  * A missing preview stream preference defaults to "false"
-* * "RDFTransform.debug" preference aids debugging
+* "RDFTransform.previewStream" preference selects a default for the preview output:
+  * "true"  == a Stream preview
+  * "false" == a Pretty preview
+  * A missing preview stream preference defaults to a Pretty preview (false)
+  * See the User Interface: Preview tab above to change "on the fly"
+* "RDFTransform.debug" preference aids debugging
   * Controls the output of specifically marked "DEBUG" messages
   * Includes many verbose output messages as well
 * "RDFTransform.debugJSON" preference aids debugging JSON formatted elements, like the transform template
