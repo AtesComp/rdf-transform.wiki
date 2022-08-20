@@ -47,11 +47,12 @@ A sample save transform command to save a transform to the server:
 ```
 p="MyProject"
 transform="...the saved transform as a JSON string..."
+refine_csrf=$(curl -fs "${endpoint}/command/core/get-csrf-token" | cut -d \" -f 4)"
 echo "Save transform to server for project ${p}..."
 if curl -fs \
   --data project="${projects[$p]}" \
   --data rdf-transform="${transform}" \
-  "${endpoint}/command/rdf-transform/save-rdf-transform"
+  "${endpoint}/command/rdf-transform/save-rdf-transform$(refine_csrf)"
 then
   log "Saved transform to project ${p} (${projects[$p]})"
 else
