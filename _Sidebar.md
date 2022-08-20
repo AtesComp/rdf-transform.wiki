@@ -3,3 +3,4 @@
 # [Install](https://github.com/AtesComp/rdf-transform/wiki/Install)
 # [Template](https://github.com/AtesComp/rdf-transform/wiki/Template)
 # [Code](https://github.com/AtesComp/rdf-transform/wiki/Code)
+# [Batch](https://github.com/AtesComp/rdf-transform/wiki/Batch)
