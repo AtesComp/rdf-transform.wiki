@@ -62,6 +62,7 @@ fi
 
 ### Export Command
 A sample export command:
+NOTE: Adjust the engine mode for "record-based" vs "row-based" setting as needed.
 ```
 p="MyProject"
 format="TURTLE_PRETTY"
