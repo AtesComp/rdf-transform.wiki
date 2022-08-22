@@ -34,7 +34,7 @@ Jena RDFFormat ID | Extension | Note
 `RDF_THRIFT` | .rt | Binary Format
 
 ## Commands
-The following command demonstrate the processing for a OpenRefine project to export RDF formats using RDF Transform.
+The following commands demonstrate the processing for a OpenRefine project to export RDF formats using RDF Transform.
 
 ### General Variables
 ```
