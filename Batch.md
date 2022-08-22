@@ -18,7 +18,7 @@ Jena RDFFormat ID | Extension | Note
 `RDFXML_PRETTY` | .rdf | XML Format
 `TURTLE_PRETTY` | .ttl |
 `TRIG_PRETTY` | .trig | Turtle Extension
-`JSONLD_PRETTY` | jsonld |
+`JSONLD_PRETTY` | .jsonld |
 `RDFJSON` | .rj | Simple JSON
 
 ### Stream Formats:
