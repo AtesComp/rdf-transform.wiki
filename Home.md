@@ -28,7 +28,7 @@ The release catalog lists the latest and previous releases.
 [v2.0.0-alpha](https://github.com/AtesComp/rdf-transform/releases/tag/v2.0.0-alpha)
 
 ## Release Version Control
-To update version information for a new release, search all the files for the term "RDF Transform Version Control".  This should list all files that require updated version conrol information--a change to the version number or an addition of new version information for a release.
+To update version information for a new release, search all the files for the term "RDF Transform Version Control".  This should list all files that require updated version control information--a change to the version number or an addition of new version information for a release.
 
 To make a version change, after a version is published for user download, immediately change the version numbering in preperation for the next release. The related project files are:
 
