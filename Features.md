@@ -90,7 +90,7 @@ Five preferences manage server output (see OpenRefine preferences)
     * Binary
       * ProtoBuf
       * RDFThrift
-  * Currently, only triples are produces
+  * Currently, only triples are produced
     * (FUTURE) Quad syntax is not currently supported--add context "s p o c" extension for Quads
     * (FUTURE) Star syntax is not currently supported--add star "s p << s p o >> p o" syntax
 * Properly recognize the Row verses Record parameters and processing (row and record visitors)
