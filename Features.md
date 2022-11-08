@@ -65,8 +65,10 @@ Five preferences manage server output (see OpenRefine preferences)
 # Code:
 * JavaScript code has been updated to use "classified" coding
 * Loops use iterators whenever possible
-* RDF4J has been completely replace with Jena
-  * The compressed extension is reduced from 71.5 MiB to 25.9 MiB...over 63% reduction!
+* Dependent library management has resulted in space savings
+  * RDF4J has been removed as it's completely replaced by Jena
+  * OpenRefine now includes the Jena library and as been removed from RDF Transform
+  * The compressed extension is reduced from 71.5 MiB to 8.9 MiB--an over 87% reduction!
 * RDF Exports
   * Exports for all **pretty** compliant Jena formats
     * RDF/XML
@@ -86,11 +88,13 @@ Five preferences manage server output (see OpenRefine preferences)
       * TriX
       * RDFNull (Test)
     * Binary
+      * ProtoBuf
       * RDFThrift
-  * Star versions are equivalent to the non-star versions
-  * (FUTURE) Add context extension for Star versions
+  * Currently, only triples are produces
+    * (FUTURE) Quad syntax is not currently supported--add context "s p o c" extension for Quads
+    * (FUTURE) Star syntax is not currently supported--add star "s p << s p o >> p o" syntax
 * Properly recognize the Row verses Record parameters and processing (row and record visitors)
-* (FUTURE) Process inner record groupings as sub-records
+  * (FUTURE) Process inner record groupings as sub-records
 * Properly parse IRIs for valid structure, prefix and local part, absolute and relative, using the base IRI as needed
 * Properly process an IRI's Condensed IRI Expression (CIRIE, a.k.a., Prefix + LocalPart) for output / export
 * Reserve flushing of scaled statements buffers to speed exports (user definable--see "RDFTransform.exportLimit" below)
@@ -98,4 +102,4 @@ Five preferences manage server output (see OpenRefine preferences)
 * The code differentiates between "namespace" (a prefix and its IRI namespace) versus "prefix" (just the prefix value of the namespace)
 * General cleanup and verbose commenting throughout the code
 # NOTES:
-To streamline RDF Transform, the RDF reconcile functionality has been removed from this project. The reconcile code is intended to be recreated as a separate project. OpenRefine's general reconciliation may be considered an adequate substitute.
+To streamline RDF Transform, the RDF reconcile functionality has been removed from this project and will likely not be recreated. OpenRefine's general reconciliation may be considered an adequate substitute.

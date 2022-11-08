@@ -35,10 +35,12 @@ Here are some tips on testing and debugging...
 Tinker with the "RDFTransform.verbose" and "RDFTransform.debug" configurations settings for RDF Transform to get plenty 'o feedback.  Generally, setting the debug configuration to "true" will do the trick.
 
 ## Javascript
-Use the built-in Developer Tools in your preferred browser.
+Use the built-in Developer Tools in your preferred browser. Use code breaks to examine state and step through code. Use "console.log()" judiciously. 
 
 ## HTML Web Pages
-If you need to test or debug the HTML web pages, you'll need to set up a "server".
+The HTML documentation can be debugged via the Docs link in the RDF Transform main dialog and using built-in Developer Tools.
+ 
+If you need to test or debug the HTML web pages separately, you'll need to set up a "server".
 
 Change directories to project's website source:
 ```

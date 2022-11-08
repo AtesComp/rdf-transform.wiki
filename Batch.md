@@ -7,10 +7,9 @@ RDF Transform extends the API with its own HTTP GET and POST calls.  For the eff
 2. The RDF Transform template is applied to the new project via the Save RDF Transform command
 3. An export is performed using an RDF Transform export format creating the RDF file
 
-## Export Formats
+## Export Formats:
 RDF Transform uses the Apache Jena library to export RDF Formats and uses the RIOT RDFFormat IDs.  See [Apache Jena RDF Output](https://jena.apache.org/documentation/io/rdf-output.html) documentation.
 
-## Export Formats:
 The format for the export is determined by a string match between a `format` string in the client-side command and the server-side registered exporters.  For RDF Transform, the `format` string is equivalent to the "Jena RDFFormat ID" in the server-side registered exporters.
 ### Pretty Formats:
 Jena RDFFormat ID | Extension | Note
@@ -43,6 +42,8 @@ workdir=<directory where you want to save work>
 ```
 
 ### Save RDF Transform Command
+Th "save" process uses a supplied JSON template generated from the RDF Transform client dialog to the project on the server side.
+
 A sample save transform command to save a transform to the server:
 ```
 p="MyProject"
@@ -63,7 +64,7 @@ fi
 ### Export Command
 A sample export command:
 
-NOTE: Adjust the engine mode for "record-based" vs "row-based" setting as needed.
+NOTE: Adjust the data engine mode for "record-based" vs "row-based" setting as needed.
 ```
 p="MyProject"
 format="TURTLE_PRETTY"

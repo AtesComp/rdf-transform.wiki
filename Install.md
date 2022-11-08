@@ -1,7 +1,7 @@
 # Prerequisites #
-You need to have Java and OpenRefine installed on your machine.
-* Java 11 to 17 (see notes below)
-* OpenRefine 3.5.x to 3.6-SNAPSHOT
+Java and OpenRefine must be installed.
+* Java 11 to 17 (see notes below and [Java JDKs...](#java-jdks-jres-and-jvms-oh-my))
+* OpenRefine 3.6.x to 3.7-SNAPSHOT (as of 11/08/2022)
 
 **NOTE**: The author has tested RDF Transform using OpenJDK 11 and OpenJDK 17.<br />
 **NOTE**: For Java Standard Editions after Java 8, you cannot install the JRE separate from the JDK unless you use a site like [JustJ](https://www.eclipse.org/justj/) and their [JRE Downloads](https://download.eclipse.org/justj/jres/).  RDF Transform has not been tested using JustJ installs and is beyond the scope of this project.
@@ -9,7 +9,7 @@ You need to have Java and OpenRefine installed on your machine.
 Additionally, if you need to compile, you will need Maven.
 * Java JDK 11 to 17
 * Apache Maven 3.6 or better
-* OpenRefine 3.6-SNAPSHOT Source (optional)
+* OpenRefine 3.x-SNAPSHOT Source (optional)
 
 # From Compiled Release #
 The compiled release file is the "Easy Button" to get RDF Transform installed as an extension to OpenRefine.  Follow these instructions to get it running.
@@ -26,12 +26,12 @@ As an alternative (but not recommended), use the OpenRefine application's extens
 <li>Start (or restart) OpenRefine (see the <a href=https://github.com/OpenRefine/OpenRefine/wiki/Installation-Instructions#release-version>OpenRefine User Documentation</a>)</li>
 </ol>
 
-**NOTE**: It is recommended that you have an active Internet connection when using the extension as it can download ontologies from specified namespaces (such as rdf, rdfs, owl and foaf). You can (re)add namespaces and specify whether to download the ontology (or not) from the namespace declaration URL. If you must run OpenRefine from an offline location, you can copy the ontologies to files in your offline space and use the "from file" feature to load the ontologies.
+**NOTE**: It is recommended that you have an active Internet connection when using the extension as it can download ontologies from specified namespaces (such as rdf, rdfs, owl and foaf) to supplement property selection. You can (re)add namespaces and specify whether to download the ontology (or not) from the namespace declaration URL. If you must run OpenRefine from an offline location, you can copy the ontologies to files in your offline space and use the "from file" feature to load the ontologies.
 
 # From Source - Build #
 Source code...for those of you who want more depth...to ply the inner workings of OpenRefine.  You still need to install it to test and debug any modifications, so here are those complete instructions.
 
-**NOTE**: If you have previously installed the extension, you will need to replace it in the **extensions** directory with the newly built version, e.g., delete rdf-transform directory in the **extensions** directory and unzip the new file.
+**NOTE**: If you have previously installed the extension, you will need to replace it in the **extensions** directory with the newly built version, e.g., delete rdf-transform directory in the **extensions** directory and unzip the new file there.
 
 ## TL;DR: ##
 Short:
@@ -41,7 +41,7 @@ cd rdf-transform
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-2.0.5.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-x.x.x.zip -d ~/.local/share/openrefine/extensions
 ~/path/to/openrefine/refine
 ```
 Long:
@@ -51,13 +51,13 @@ git clone https://github.com/OpenRefine/OpenRefine
 cd OpenRefine
 ./refine clean
 ./refine build
-./refine dist 3.6-SNAPSHOT
+./refine dist 3.x-SNAPSHOT
 cd ../rdf-transform
 mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-2.0.5.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-x.x.x.zip -d ~/.local/share/openrefine/extensions
 cd ../OpenRefine
 ./refine
 ```
@@ -101,15 +101,15 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
       * Build OpenRefine:
         - `./refine build`
       * Build the OpenRefine jar:
-        - `./refine dist 3.6-SNAPSHOT` (or use the latest version id)
+        - `./refine dist 3.x-SNAPSHOT` (use the latest `x` version id)
       * Among many other things, this builds the needed jar file: `OpenRefine/main/target/openrefine-main.jar`
       * Change directories up one level:
         - `cd ..`
 3. Process the OpenRefine jar file for the RDF Transform extension:
     * Change directories to the RDF Transform extension:
       - `cd rdf-transform`
-    * Adjust the `openrefine-shim-pom.xml` file to use the proper OpenRefine version id - in this example: `3.6-SNAPSHOT`
-    * Adjust the `pom.xml` file to use the proper OpenRefine version id - in this example: `3.6-SNAPSHOT`
+    * Adjust the `openrefine-shim-pom.xml` file to use the proper OpenRefine version id - the `3.x-SNAPSHOT`, whtever `x` is
+    * Adjust the `pom.xml` file to use the proper OpenRefine version id
     * Install the OpenRefine jar in the Maven library for RDF Transform:
       - `mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository`
 4. Compile the RDF Transform extension:
@@ -127,7 +127,7 @@ You can create your own JRE from a late model JDK install (9+) by performing the
 ```
 jlink --compress=2 --strip-debug --add-modules=java.base,java.compiler,java.datatransfer,java.logging,java.desktop,java.instrument,java.management,java.management.rmi,java.naming,java.net.http,java.prefs,java.rmi,java.scripting,java.se,java.security.jgss,java.security.sasl,java.smartcardio,java.sql,java.sql.rowset,java.transaction.xa,java.xml,java.xml.crypto --output ~/JRE
 ```
-Change `~/JRE` to whatever non-existing directory you like.
+Change `~/JRE` to whatever directory you like (it will create it if it doesn't exist).
 
 The `--add-modules` parameters get its modules from:
 ```
@@ -135,11 +135,10 @@ java --list-modules
 ```
 using whatever Java version you are currently using. The `jlink` command is just using the listed "java" modules and ignoring the "jdk" modules.
 
-You can run OpenRefine using this newly created JRE directory by setting the JAVA_HOME environment variable to it and running the OpenRefine script file. A one-liner for Linux is:
+You can run OpenRefine using this newly created JRE directory by setting the JAVA_HOME environment variable to it and running the OpenRefine script file. A one-liner for Linux, while in the OpenRefine directory, is:
 ```
 export JAVA_HOME=~/JRE; ./refine
 ```
-while in the OpenRefine directory.
 
 To recreate the JRE, remove the JRE directory, adjust the `jlink` command, and re-execute it. For Linux, to remove the JRE directory, do:
 ```
