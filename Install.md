@@ -38,7 +38,8 @@ Short:
 ```
 git clone https://github.com/AtesComp/rdf-transform
 cd rdf-transform
-mvn clean compile
+mvn clean install -U
+mvn compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
 unzip target/rdf-transform-x.x.x.zip -d ~/.local/share/openrefine/extensions
@@ -71,8 +72,10 @@ A local project repository (see the "project-repository" directory) contains an 
 2. Compile the RDF Transform extension:
     * Change directories to the RDF Transform extension:
       - `cd rdf-transform`
-    * Clean and compile the extension's dev environment:
-      - `mvn clean compile`
+    * Clean and update extension's dependencies:
+      - `mvn clean install -U`
+    * Compile the extension's dev environment:
+      - `mvn compile`
     * Assemble the extension:
       - `mvn assembly:single`
     * Copy and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
@@ -113,8 +116,10 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
     * Install the OpenRefine jar in the Maven library for RDF Transform:
       - `mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/`
 4. Compile the RDF Transform extension:
-    * Clean and compile the extension's dev environment:
-      - `mvn clean compile`
+    * Clean and update extension's dependencies:
+      - `mvn clean install -U`
+    * Compile the extension's dev environment:
+      - `mvn compile`
     * Assemble the extension:
       - `mvn assembly:single`
     * Copy and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
