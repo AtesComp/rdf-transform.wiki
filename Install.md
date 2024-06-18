@@ -51,9 +51,9 @@ git clone https://github.com/OpenRefine/OpenRefine
 cd OpenRefine
 ./refine clean
 ./refine build
-./refine dist 3.x-SNAPSHOT
+mvn package -DskipTests=true
 cd ../rdf-transform
-mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository
+mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
@@ -101,7 +101,7 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
       * Build OpenRefine:
         - `./refine build`
       * Build the OpenRefine jar:
-        - `./refine dist 3.x-SNAPSHOT` (use the latest `x` version id)
+        - `mvn package -DskipTests=true` (builds the current version)
       * Among many other things, this builds the needed jar file: `OpenRefine/main/target/openrefine-main.jar`
       * Change directories up one level:
         - `cd ..`
@@ -111,7 +111,7 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
     * Adjust the `openrefine-shim-pom.xml` file to use the proper OpenRefine version id - the `3.x-SNAPSHOT`, whtever `x` is
     * Adjust the `pom.xml` file to use the proper OpenRefine version id
     * Install the OpenRefine jar in the Maven library for RDF Transform:
-      - `mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository`
+      - `mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/`
 4. Compile the RDF Transform extension:
     * Clean and compile the extension's dev environment:
       - `mvn clean compile`
