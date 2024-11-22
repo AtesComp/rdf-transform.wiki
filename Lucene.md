@@ -12,7 +12,7 @@ The "VocabulariesMeta.json" file is pulled from the Predefined Namespaces file
 containing the Prefix, Namespace, and URL of Namespace. You can update your own default vocabularies by modifying the "PredefinedVocabs" file and deleting the "VocabulariesMeta.json" file.
 
 ## Lucene Storage
-The RDT Transform's cache directory
+The RDF Transform's cache directory
 ```
 .../openrefine/cache/rdf-transform 
 ```
