@@ -47,19 +47,28 @@ unzip target/rdf-transform-x.x.x.zip -d ~/.local/share/openrefine/extensions
 ```
 Long:
 ```
+mkdir OpenRefineExtensions
+cd OpenRefineExtensions
 git clone https://github.com/AtesComp/rdf-transform
+cd ..
 git clone https://github.com/OpenRefine/OpenRefine
 cd OpenRefine
 ./refine clean
 ./refine build
-mvn package -DskipTests=true
-cd ../rdf-transform
-mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/
+# The following JAVA_HOME env var may not be required for the "mvn" command.
+# It is here for completeness due to Mavens need for the "javadoc" command.
+JAVA_HOME=$(readlink -f /usr/bin/javadoc | sed "s:/bin/javadoc::") mvn package -DskipTests=true
+tar -xvf packaging/target/openrefine-linux-3.9-SNAPSHOT.tar.gz -C target/ --strip-components 4 openrefine-3.9-SNAPSHOT/webapp/WEB-INF/lib/openrefine-main.jar
+
+cd ../OpenRefineExtensions/rdf-transform
+mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../../OpenRefine/main/target/openrefine-main-sources.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/
+mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../../OpenRefine/modules/core/target/openrefine-core.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/
+mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../../OpenRefine/modules/grel/target/openrefine-grel.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/
 mvn clean compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
 unzip target/rdf-transform-x.x.x.zip -d ~/.local/share/openrefine/extensions
-cd ../OpenRefine
+cd ../../OpenRefine
 ./refine
 ```
 
@@ -84,15 +93,19 @@ A local project repository (see the "project-repository" directory) contains an 
 Sometimes you just have to do everything yourself.  If you want or need to compile OpenRefine, then you'll probably want to create the jar file for RDF Transform to match.  From the **Short Steps**, you'll notice these instructions have two inserted steps between 1 and 2.
 
 1. From some top level development directory, create a local repository for this RDF Transform extension:
-    * Clone the extension at the top level development directory where you want the /rdf-transform sub-directory:
+    * At the top level development directory, make the OpenRefine Extensions directory--where you want the /rdf-transform sub-directory:
+      - `mkdir OpenRefineExtensions`
+      * Change directories to the OpenRefine Extensions directory:
+        - `cd OpenRefineExtensions`
+    * Clone the extension in the the OpenRefine Extensions directory--where you want the /rdf-transform sub-directory:
       - `git clone https://github.com/AtesComp/rdf-transform`
     * Alternatively, to update an existing clone, in the /rdf-transform directory:
       * Change directories to the RDF Transform development directory:
         - `cd rdf-transform`
       * Update the code:
         - `git pull` (or `git fetch --all; git reset --hard; git pull` for a forced refresh)
-      * Change directories up one level:
-        - `cd ..`
+      * Change directories to the top level development directory:
+        - `cd ../..`
 2. Prepare the OpenRefine jar file:
     * Clone OpenRefine from the same top level development directory to create a local repository:
       - `git clone https://github.com/OpenRefine/OpenRefine`
@@ -105,16 +118,23 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
         - `./refine build`
       * Build the OpenRefine jar:
         - `mvn package -DskipTests=true` (builds the current version)
-      * Among many other things, this builds the needed jar file: `OpenRefine/main/target/openrefine-main.jar`
+        - OR `JAVA_HOME=$(readlink -f /usr/bin/javadoc | sed "s:/bin/javadoc::") mvn package -DskipTests=true`
+      * Among many other things, this builds the needed jar files:
+        - openrefine-main.jar (stored in the Linux packaging target)
+        - openrefine-core.jar (readily accessible)
+        - openrefine-grel.jar (readily accessible)
+      * Extract the openrefine-main.jar from the Linux packaging target:
+        - `tar -xvf packaging/target/openrefine-linux-3.9-SNAPSHOT.tar.gz -C target/ --strip-components 4 openrefine-3.9-SNAPSHOT/webapp/WEB-INF/lib/openrefine-main.jar`
       * Change directories up one level:
         - `cd ..`
 3. Process the OpenRefine jar file for the RDF Transform extension:
     * Change directories to the RDF Transform extension:
-      - `cd rdf-transform`
-    * Adjust the `openrefine-shim-pom.xml` file to use the proper OpenRefine version id - the `3.x-SNAPSHOT`, whtever `x` is
+      - `cd OpenRefineExtensions/rdf-transform`
     * Adjust the `pom.xml` file to use the proper OpenRefine version id
-    * Install the OpenRefine jar in the Maven library for RDF Transform:
-      - `mvn install:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/`
+    * Install the OpenRefine jars in the Maven library for RDF Transform:
+      - `mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../OpenRefine/main/target/openrefine-main.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/`
+      - `mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../../OpenRefine/modules/core/target/openrefine-core.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/`
+      * `mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../../OpenRefine/modules/grel/target/openrefine-grel.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/`
 4. Compile the RDF Transform extension:
     * Clean and update extension's dependencies:
       - `mvn clean install -U`
