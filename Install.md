@@ -49,7 +49,7 @@ Short:
 git clone https://github.com/AtesComp/rdf-transform
 cd rdf-transform
 mvn clean
-mnv install -U
+mvn install -U
 mvn compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
