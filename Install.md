@@ -49,7 +49,7 @@ Short:
 git clone https://github.com/AtesComp/rdf-transform
 cd rdf-transform
 mvn clean
-mvn install -U
+mvn dependency:resolve -U
 mvn compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
@@ -73,7 +73,7 @@ mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../.
 mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../../OpenRefine/modules/core/target/openrefine-core.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/
 mvn org.apache.maven.plugins:maven-install-plugin:2.5.2:install-file -Dfile=../../OpenRefine/modules/grel/target/openrefine-grel.jar -DcreateChecksum=true -DlocalRepositoryPath=./project-repository/
 mvn clean
-mnv install -U
+mvn dependency:resolve -U
 mvn compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
@@ -92,9 +92,9 @@ A local project repository (see the "project-repository" directory) contains an 
     * Change directories to the RDF Transform extension:
       - `cd rdf-transform`
     * Clean the extension:
-      - `mvn clean install -U`
+      - `mvn clean`
     * Update extension's dependencies:
-      - `mvn clean install -U`
+      - `mvn dependency:resolve -U`
     * Compile the extension's dev environment:
       - `mvn compile`
     * Assemble the extension:
@@ -151,7 +151,7 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
     * Clean the extension:
       - `mvn clean`
     * Update the extension's dependencies:
-      - `mvn install -U`
+      - `mvn dependency:resolve -U`
     * Compile the extension:
       - `mvn compile`
     * Assemble the extension:
