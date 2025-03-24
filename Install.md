@@ -53,7 +53,7 @@ mvn dependency:resolve -U
 mvn compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-x.x.x.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout).zip -d ~/.local/share/openrefine/extensions
 ~/path/to/openrefine/refine
 ```
 Long:
@@ -77,7 +77,7 @@ mvn dependency:resolve -U
 mvn compile
 mvn assembly:single
 rm -rf ~/.local/share/openrefine/extensions/rdf-transform*
-unzip target/rdf-transform-x.x.x.zip -d ~/.local/share/openrefine/extensions
+unzip target/rdf-transform-$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout).zip -d ~/.local/share/openrefine/extensions
 cd ../../OpenRefine
 ./refine
 ```
@@ -99,7 +99,9 @@ A local project repository (see the "project-repository" directory) contains an 
       - `mvn compile`
     * Assemble the extension:
       - `mvn assembly:single`
-    * Copy and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
+    * Clean the **extension**'s run directory and unzip the `target/rdf-transform-x.x.x.zip` file in the **extension**'s directory as documented in [From Compiled Release](#from-compiled-release) above
+      - `rm -rf ~/.local/share/openrefine/extensions/rdf-transform*`
+      - `unzip target/rdf-transform-$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout).zip -d ~/.local/share/openrefine/extensions`
 
 ## Long Steps ##
 Sometimes you just have to do everything yourself.  If you want or need to compile OpenRefine, then you'll probably want to create the jar file for RDF Transform to match.  From the **Short Steps**, you'll notice these instructions have several inserted steps.
@@ -156,7 +158,9 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
       - `mvn compile`
     * Assemble the extension:
       - `mvn assembly:single`
-    * Copy and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
+    * Clean the **extension**'s run directory and and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
+      - `rm -rf ~/.local/share/openrefine/extensions/rdf-transform*`
+      - `unzip target/rdf-transform-$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout).zip -d ~/.local/share/openrefine/extensions`
 
 # Java JDKs, JREs, and JVMs! Oh, My! #
 
