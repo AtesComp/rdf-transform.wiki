@@ -1,6 +1,7 @@
 # [Home](https://github.com/AtesComp/rdf-transform/wiki)
 # [Features](https://github.com/AtesComp/rdf-transform/wiki/Features)
 # [Install](https://github.com/AtesComp/rdf-transform/wiki/Install)
+# [Build](https://github.com/AtesComp/rdf-transform/wiki/Build)
 # [Lucene](https://github.com/AtesComp/rdf-transform/wiki/Lucene)
 # [Template](https://github.com/AtesComp/rdf-transform/wiki/Template)
 # [Code](https://github.com/AtesComp/rdf-transform/wiki/Code)
