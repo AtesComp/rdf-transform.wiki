@@ -1,7 +1,7 @@
 # Prerequisites #
 Java and OpenRefine must be installed.
 * Java 11 to 21 (see notes below and [Java JDKs...](#java-jdks-jres-and-jvms-oh-my))
-* OpenRefine 3.6.x to 3.9-SNAPSHOT (as of 11/26/2024)
+* OpenRefine 3.6.x to 3.10-SNAPSHOT (as of 03/18/2025)
 
 **NOTE**: The author has tested the current RDF Transform using OpenJDK 17.<br />
 **NOTE**: For Java Standard Editions after Java 8, you cannot install the JRE separate from the JDK unless you use a site like [JustJ](https://www.eclipse.org/justj/) and their [JRE Downloads](https://download.eclipse.org/justj/jres/).  RDF Transform has not been tested using JustJ installs and is beyond the scope of this project.
