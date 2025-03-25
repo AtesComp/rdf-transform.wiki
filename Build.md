@@ -139,7 +139,7 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
 There is a [support section for IDEs](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs) in the code repository.
 
 ## VS Code ##
-For the VS Code IDE, there are [support files](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs/vscode) to help the developer build and test the RDF Transform extension.
+For the VS Code IDE, there are [support files](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs/vscode) to help the developer build and test the RDF Transform extension. Place these files in the project's `.vscode` top level directory.
 * `settings.json` - includes settings for the Java build process
 * `task.json` - various tasks for building and testing the extension in a Linux dev environment (under other OSes, modify as needed)
   - `build clean assembly and update` - cleans any existing Maven build results, rebuilds the extension from scratch, and updates the extension for use by OpenRefine (OpenRefine should be restarted; do this for the initial build and when dependencies change)
