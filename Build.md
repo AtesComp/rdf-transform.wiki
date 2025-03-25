@@ -1,10 +1,11 @@
-# Building From Source #
+# Introduction: #
 Source code...for those of you who want more depth...to ply the inner workings of OpenRefine.  You still need to install it to test and debug any modifications, so here are those complete instructions.
 
 Also, see the [Java version](https://github.com/AtesComp/rdf-transform/wiki/Install#java-jdks-jres-and-jvms-oh-my) requirements on the Install page.
 
-**NOTE**: If you have previously installed the extension, you will need to replace it in the **extensions** directory with the newly built version, e.g., delete rdf-transform directory in the **extensions** directory and unzip the new file there.
+**NOTE**: If you have previously installed the extension, you will need to replace it in the **extensions** directory with the newly built version, e.g., delete rdf-transform directory in the **extensions** directory and unzip the new file there. See the [IDE Support](#ide-support) section below for automating this task.
 
+# Building From Source: #
 ## TL;DR: ##
 In general, the `Long` version will be needed for new installs.
 
@@ -133,3 +134,22 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
     * Clean the **extension**'s run directory and and unzip the `target/rdf-transform-x.x.x.zip` file in the **extensions** directory as documented in [From Compiled Release](#from-compiled-release) above
       - `rm -rf ~/.local/share/openrefine/extensions/rdf-transform*`
       - `unzip target/rdf-transform-$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout).zip -d ~/.local/share/openrefine/extensions`
+
+# IDE Support: #
+There is a [support section for IDEs](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs) in the code repository.
+
+## VS Code ##
+For the VS Code IDE, there are [support files](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs/vscode) to help the developer build and test the RDF Transform extension.
+* `settings.json` - includes settings for the Java build process
+* `task.json` - various tasks for building and testing the extension in a Linux dev environment (under other OSes, modify as needed)
+  - `build clean assembly and update` - cleans any existing Maven build results, rebuilds the extension from scratch, and updates the extension for use by OpenRefine (OpenRefine should be restarted; do this for the initial build and when dependencies change)
+  - `build assembly and update` - rebuilds the extension from existing Maven build results, and updates the extension for use by OpenRefine (OpenRefine should be restarted)
+  - `update ext` - just updates the extension for use by OpenRefine (OpenRefine should be restarted)
+  - `clean` - Just does the Maven cleaning process for any existing Maven build results
+  - `depend` - Just does the Maven dependency process for the extension (see the pom.xml file)
+  - `compile` - Just does the Maven compile process for the extension
+  - `assemble` - Just does the Maven assembly (single) process for the extension (creates the extension's zip package file)
+  - `remove ext` - Just removes the extension's OpenRefine directory (at ~/.local/share/openrefine/extensions/rdf-transform*)
+  - `copy ext` - unzips and places the places the extension in the extension's OpenRefine directory (at ~/.local/share/openrefine/extensions/)
+
+In general, only the tasks `build clean assembly and update` and `build assembly and update` should be used. They depend on the other tasks. Use the other task independently as needed.
