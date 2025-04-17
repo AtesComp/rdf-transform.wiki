@@ -140,16 +140,24 @@ There is a [support section for IDEs](https://github.com/AtesComp/rdf-transform/
 
 ## VS Code ##
 For the VS Code IDE, there are [support files](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs/vscode) to help the developer build and test the RDF Transform extension. Place these files in the project's `.vscode` top level directory.
-* `settings.json` - includes settings for the Java build process
-* `task.json` - various tasks for building and testing the extension in a Linux dev environment (under other OSes, modify as needed)
-  - `build clean assembly and update` - cleans any existing Maven build results, rebuilds the extension from scratch, and updates the extension for use by OpenRefine (OpenRefine should be restarted; do this for the initial build and when dependencies change)
-  - `build assembly and update` - rebuilds the extension from existing Maven build results, and updates the extension for use by OpenRefine (OpenRefine should be restarted)
-  - `update ext` - just updates the extension for use by OpenRefine (OpenRefine should be restarted)
-  - `clean` - Just does the Maven cleaning process for any existing Maven build results
-  - `depend` - Just does the Maven dependency process for the extension (see the pom.xml file)
-  - `compile` - Just does the Maven compile process for the extension
-  - `assemble` - Just does the Maven assembly (single) process for the extension (creates the extension's zip package file)
-  - `remove ext` - Just removes the extension's OpenRefine directory (at ~/.local/share/openrefine/extensions/rdf-transform*)
-  - `copy ext` - unzips and places the places the extension in the extension's OpenRefine directory (at ~/.local/share/openrefine/extensions/)
 
-In general, only the tasks `build clean assembly and update` and `build assembly and update` should be used. They depend on the other tasks. Use the other task independently as needed.
+* `settings.json` - includes settings for the Java build process
+* `task.json` - various tasks for building and testing the extension in a development environment. They are currently based on a `Linux` OS (under other OSes, modify as needed).
+  - The general purpose tasks are: 
+    - `build clean assembly and update` - Clean all in one: cleans existing Maven project, update Maven dependencies, compiles and assembles the project, and updates the extension directory for use by OpenRefine (OpenRefine should be restarted; do this for the initial build and when dependencies change). It combines:
+      - `clean`, `depend`, `compile`, `assemble`, `update ext`
+    - `build assembly and update` - (Default) All on one: compiles and assembles the Maven project and updates the extension directory for use by OpenRefine (OpenRefine should be restarted). It combines:
+      - `compile`, `assemble`, `update ext`
+    - `update ext` - Updates the user's OpenRefine extension directory with the assembled package for use by OpenRefine (OpenRefine should be restarted). It combines:
+      - `remove ext`, `copy ext`
+  - The specific tasks are (in order of proper implementation):
+    - `clean` - Cleans the Maven project.
+    - `depend` - Update the Maven project dependencies (see the `pom.xml` file).
+    - `compile` - Compiles the Maven project.
+    - `assemble` - Assembles the compiled Maven project into its zip file package.
+    - `remove ext` - Removes the extension from the user's OpenRefine extension directory.
+    - `copy ext` - Unzips the assembled package into the user's OpenRefine extension directory.
+
+On `Linux`, the user's OpenRefine extension directory is `~/.local/share/openrefine/extensions`.
+
+In general, only the tasks `build clean assembly and update` and `build assembly and update` should be used. Use the other task independently as needed.
