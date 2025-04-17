@@ -138,7 +138,7 @@ Sometimes you just have to do everything yourself.  If you want or need to compi
 # IDE Support: #
 There is a [support section for IDEs](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs) in the code repository.
 
-## VS Code ##
+## VSCode ##
 For the VS Code IDE, there are [support files](https://github.com/AtesComp/rdf-transform/tree/main/ide-configs/vscode) to help the developer build and test the RDF Transform extension. Place these files in the project's `.vscode` top level directory.
 
 * `settings.json` - includes settings for the Java build process
