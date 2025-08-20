@@ -9,16 +9,19 @@ This project uses a graphical user interface (GUI) for transforming OpenRefine p
 
 RDF Transform is based on the venerable "RDF Extension" (grefine-rdf-extension). However, it has been thoroughly rewritten to incorporate the newer Java and JavaScript technologies, techniques, and processing enhancements.
 
-**NOTE**: The latest releases (2.2.2 and above) only works with OpenRefine 3.6 or better due to upgraded Apache Jena library features that are not backward compatible. The features are related to the RIOT RDFFormat values used to export RDF data.  All used RDFFormat values must be present during initialization of the Exporters. Otherwise, the RDF Transform initialization will fail and the server-side system will not properly start. Checks are processed in an attempt to report success or failure.
+**NOTE**: The latest releases (2.3.0 and above) only works with OpenRefine 3.9 or better due to Expanded CSRF protections.
+
+**NOTE**: The releases 2.2.2 and above only works with OpenRefine 3.6 or better due to upgraded Apache Jena library features that are not backward compatible. The features are related to the RIOT RDFFormat values used to export RDF data.  All used RDFFormat values must be present during initialization of the Exporters. Otherwise, the RDF Transform initialization will fail and the server-side system will not properly start. Checks are processed in an attempt to report success or failure.
 
 # Releases
 <!-- RDF Transform Version Control -->
 The release catalog lists the latest and previous releases.
 
 ## Latest Release
-[v2.3.2](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.2)
+[v2.3.3](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.3)
 
 ## Previous Releases
+[v2.3.2](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.2)<br />
 [v2.3.1](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.1)<br />
 [v2.3.0](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.0)<br />
 [v2.2.4](https://github.com/AtesComp/rdf-transform/releases/tag/v2.2.4)<br />
