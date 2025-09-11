@@ -19,12 +19,12 @@ mvn install:install-file -Dfile=<path/to>/OpenRefine/main/target/openrefine-main
 ```
 
 # JavaScript Classes
-The JavaScript code uses classes to manage all the pertinent functionality.  However, the code relies on base OpenRefine code for several feature concerning widget popups.  A class extension technique has been used to manage the matching non-class OpenRefine code.
+The JavaScript code uses classes to manage all the pertinent functionality. However, the code relies on base OpenRefine code for several feature concerning widget popups. A class extension technique has been used to manage the matching non-class OpenRefine code.
 
 See the [rdf-data-table-view.js](https://github.com/AtesComp/rdf-transform/blob/main/src/main/resources/module/scripts/rdf-data-table-view.js) file to review the class extension technique.
 
 # Client Server Calls
-In several instances, client JavaScript code was duplicating server Java code.  Since the Java code is inherently more stable than the JavaScript code (JavaScript has, in general, a brittle code base where changes may affect the code drastically due to untracked dependencies and the lack of type tracking by the various IDEs--linters help).
+In several instances, client JavaScript code was duplicating server Java code. Since the Java code is inherently more stable than the JavaScript code (JavaScript has, in general, a brittle code base where changes may affect the code drastically due to untracked dependencies and the lack of type tracking by the various IDEs--linters help).
 
 Therefore, the client favors server calls to fulfill this functionality. In general, this requires synchronous interaction and is managed by "async" and "await" on the client-side code.
 
@@ -35,11 +35,11 @@ Here are some tips on testing and debugging...
 Tinker with the "RDFTransform.verbose" and "RDFTransform.debug" configurations settings for RDF Transform to get plenty 'o feedback.  Generally, setting the debug configuration to "true" will do the trick.
 
 ## Javascript
-Use the built-in Developer Tools in your preferred browser. Use code breaks to examine state and step through code. Use "console.log()" judiciously. 
+Use the built-in Developer Tools in your preferred browser. Use code breaks to examine state and step through code. Use "console.log()" judiciously.
 
 ## HTML Web Pages
 The HTML documentation can be debugged via the Docs link in the RDF Transform main dialog and using built-in Developer Tools.
- 
+
 If you need to test or debug the HTML web pages separately, you'll need to set up a "server".
 
 Change directories to project's website source:

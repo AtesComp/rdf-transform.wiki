@@ -13,6 +13,9 @@ RDF Transform is based on the venerable "RDF Extension" (grefine-rdf-extension).
 
 **NOTE**: The releases 2.2.2 and above only works with OpenRefine 3.6 or better due to upgraded Apache Jena library features that are not backward compatible. The features are related to the RIOT RDFFormat values used to export RDF data.  All used RDFFormat values must be present during initialization of the Exporters. Otherwise, the RDF Transform initialization will fail and the server-side system will not properly start. Checks are processed in an attempt to report success or failure.
 
+## Documentation and Tutorial
+Once installed, the RDF Transform extension contains an internal website containing related documentation and a tutorial. Use its "See the docs." link in the RDF Transform dialog.
+
 # Releases
 <!-- RDF Transform Version Control -->
 The release catalog lists the latest and previous releases.

@@ -4,8 +4,10 @@
 * Uses a template system that is exportable / importable (like OntoRefine) for use between different (but similar data structure) projects
   * The template is stored as a JSON formatted structure
   * The structure, while similar to OntoRefine, uniformly normalizes key names and substructures
-  * The same structure is used within the native OpenRefine data store for project and change management
+  * The same structure (overlay) is used within the native OpenRefine data store for project and change management
 * Transform Tab:
+  * Base IRI: used as default namespace and for "quad" graph context for Quad-based exports
+    * (FUTURE) A "quad" context is planned for root nodes
   * RDF Node Editor: Added Prefix selection to the editor with Prefix and LocalPart management throughout the code
     * Preview Expression Editor:
       * Two new GREL functions:
@@ -19,8 +21,10 @@
   * All changes made in the Transform tab are reserved until the user switches to the Preview tab
   * Editable sample record / row count for preview
   * Editable preview checkbox to display output based on Jena Stream or Pretty format
+
 # User Editable Settings
 There are several user editable files and settings avaiable for customization.
+
 ## Namespaces and Predefined Vocabularies
 The following files in the *.../extensions/rdf-transform/module/MOD-INF/classes/files/* directory can be customized:
 * Namespaces - contains an extensive list of known prefixes with their namespaces to help when adding a namespace
@@ -29,8 +33,10 @@ The following files in the *.../extensions/rdf-transform/module/MOD-INF/classes/
   * 2nd Entry: Namespace
   * 3rd Entry: Optional web address to load associated namespace elements
 NOTE: Installing new RDF Transform version will naturally overwrite the files, so backup any customized files to reapply.
+
 ## Languages
 The files in the *.../extensions/rdf-transform/module/langs/* directory are used to manage language related display strings. Copy and translate to your own favorite language. Submit a language file to the project for inclusion.
+
 ## Preferences:
 Five preferences manage server output (see OpenRefine preferences)
 * "RDFTransform.verbose" preference aids with process feedback and debugging
@@ -50,7 +56,7 @@ Five preferences manage server output (see OpenRefine preferences)
     * The 100 byte statement size is likely large as the average statement size is likely smaller
     * Regardless, this keeps memory usage to about 1GiB or less and a user can set the preference to optimize for a given memory footprint and data size
   * Then, the buffered statements optimize the creation and flush processes to speed the disk write
-  * (FUTURE) An enhancement may examine the project data size and system memory to determine an optimize buffer size and allocations
+  * (FUTURE) An enhancement may examine the project data size and system memory to determine an optimized buffer size and allocations
 * "RDFTransform.previewStream" preference selects a default for the preview output:
   * "true"  == a Stream preview
   * "false" == a Pretty preview
@@ -100,5 +106,6 @@ Five preferences manage server output (see OpenRefine preferences)
 * The "Namespaces" and "PredefinedVocabs" support files are processed using general whitespace separation (not strictly tab delimited)
 * The code differentiates between "namespace" (a prefix and its IRI namespace) versus "prefix" (just the prefix value of the namespace)
 * General cleanup and verbose commenting throughout the code
+
 # NOTES:
 To streamline RDF Transform, the RDF reconcile functionality has been removed from this project and will likely not be recreated. OpenRefine's general reconciliation may be considered an adequate substitute.
