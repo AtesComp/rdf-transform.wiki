@@ -1,11 +1,11 @@
 # The RDF Transform Wiki!
 ### _Where you can find "the juice!"_
 
-RDF Transform is a RDF data transformer with advanced features such as an exportable template to use with other project, extensive RDF Export formats, universal controls across all nodes and properties, and enhanced export buffering.
+RDF Transform is a RDF data transformer with advanced features such as an exportable template to use with other projects, extensive RDF Export formats, universal controls across all nodes and properties, and enhanced export buffering.
 
 Resizable dialogs with scrolling panels are a nice feature too!
 
-This project uses a graphical user interface (GUI) for transforming OpenRefine project data to RDF-based formats. The transform maps the data with a template graph designed using the GUI.
+This project uses a graphical user interface (GUI) for transforming OpenRefine project data to RDF-based formats. The transform maps the data with a template graph designed using the GUI. The template can "batch" process projects using its API (see the Batch processing wiki page).
 
 RDF Transform is based on the venerable "RDF Extension" (grefine-rdf-extension). However, it has been thoroughly rewritten to incorporate the newer Java and JavaScript technologies, techniques, and processing enhancements.
 
