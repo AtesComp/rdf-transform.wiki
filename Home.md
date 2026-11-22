@@ -21,9 +21,10 @@ Once installed, the RDF Transform extension contains an internal website contain
 The release catalog lists the latest and previous releases.
 
 ## Latest Release
-[v2.3.6](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.6)
+[v2.3.7](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.7)
 
 ## Previous Releases
+[v2.3.6](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.6)<br />
 [v2.3.5](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.5)<br />
 [v2.3.4](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.4)<br />
 [v2.3.3](https://github.com/AtesComp/rdf-transform/releases/tag/v2.3.3)<br />

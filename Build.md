@@ -42,11 +42,10 @@ In general, the `Long` version will be needed for new installs.
 
 In all cases, a JDK version must be installed and used as the default Java development version.  Examples:
 ```
-sudo apt install openjdk-17-jdk openjdk-17-jdk-headless openjdk-17-dbg openjdk-17-jre openjdk-17-jre-headless openjdk-17-doc
 sudo apt install openjdk-21-jdk openjdk-21-jdk-headless openjdk-21-dbg openjdk-21-jre openjdk-21-jre-headless openjdk-21-doc
 
 update-java-alternatives --list
-sudo update-java-alternatives --set java-1.17.0-openjdk-amd64
+sudo update-java-alternatives --set java-1.21.0-openjdk-amd64
 ```
 Short:
 ```
