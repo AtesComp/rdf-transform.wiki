@@ -9,13 +9,13 @@ In the OpenRefine project directory:
 ./refine -h  # ...for help on the following commands
 ./refine clean
 ./refine build
-./refine dist 3.6-SNAPSHOT  # ...or other version
+./refine linux_dist 3.10-SNAPSHOT  # ...or other dist and version...see help
 ```
 The "dist" command constructs all of the distribution JAR files.
 
 In RDF Transform project directory:
 ```
-mvn install:install-file -Dfile=<path/to>/OpenRefine/main/target/openrefine-main.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository
+mvn install:install-file -Dfile=<path/to>/OpenRefine/benchmark/target/openrefine.jar -DpomFile=openrefine-shim-pom.xml -DcreateChecksum=true -DlocalRepositoryPath=./project-repository
 ```
 
 # JavaScript Classes
